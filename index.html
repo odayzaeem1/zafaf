@@ -1,0 +1,1222 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102724">
+
+<title>Shereen & Hossam | Wedding Invitation</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;500;600&family=Cormorant+Garamond:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --green:#102724;
+  --green2:#193b35;
+  --gold:#d6bd88;
+  --cream:#f7f1e7;
+  --rose:#d7aaa0;
+  --serif:'Cormorant Garamond',serif;
+  --arabic:'Amiri',serif;
+}
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html {
+  scroll-behavior:smooth;
+  scrollbar-width:thin;
+  scrollbar-color:var(--gold) var(--green);
+}
+
+body {
+  background:var(--green);
+  color:var(--cream);
+  font-family:'Cairo',sans-serif;
+  overflow-x:hidden;
+}
+
+::selection {
+  background:var(--gold);
+  color:var(--green);
+}
+
+/* SCROLL PROGRESS */
+
+.progress {
+  position:fixed;
+  top:0;
+  right:0;
+  width:100%;
+  height:3px;
+  background:rgba(255,255,255,.08);
+  z-index:9999;
+}
+
+.progress span {
+  display:block;
+  width:0;
+  height:100%;
+  background:var(--gold);
+}
+
+/* CUSTOM CURSOR */
+
+.cursor {
+  position:fixed;
+  width:12px;
+  height:12px;
+  border:1px solid var(--gold);
+  border-radius:50%;
+  pointer-events:none;
+  z-index:9998;
+  transform:translate(-50%,-50%);
+  transition:width .3s,height .3s;
+  display:none;
+}
+
+@media(pointer:fine) {
+  .cursor {display:block;}
+  a,button {cursor:none;}
+}
+
+/* OPENING */
+
+.opening {
+  position:fixed;
+  inset:0;
+  z-index:10000;
+  background:#0c1c19;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  transition:opacity 1s ease,visibility 1s;
+}
+
+.opening.hide {
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+}
+
+.open-content {
+  width:min(90%,500px);
+  padding:30px;
+}
+
+.open-top {
+  font-family:var(--serif);
+  color:var(--gold);
+  letter-spacing:5px;
+  font-size:13px;
+  margin-bottom:35px;
+}
+
+.envelope {
+  width:190px;
+  height:130px;
+  margin:0 auto 40px;
+  position:relative;
+  background:#e8d9bd;
+  box-shadow:0 15px 60px #0008;
+  animation:float 3s ease-in-out infinite;
+}
+
+.envelope:before {
+  content:"";
+  position:absolute;
+  top:0;
+  left:0;
+  width:0;
+  height:0;
+  border-left:95px solid transparent;
+  border-right:95px solid transparent;
+  border-top:75px solid #c8aa77;
+  transform-origin:top;
+  transition:transform .8s ease;
+  z-index:2;
+}
+
+.envelope:after {
+  content:"";
+  position:absolute;
+  bottom:0;
+  left:0;
+  border-left:95px solid #dfcba8;
+  border-right:95px solid #dfcba8;
+  border-top:65px solid transparent;
+}
+
+.seal {
+  position:absolute;
+  top:45px;
+  left:50%;
+  transform:translateX(-50%);
+  width:35px;
+  height:35px;
+  border-radius:50%;
+  background:#a9804b;
+  color:white;
+  z-index:3;
+  display:grid;
+  place-items:center;
+  font-family:var(--serif);
+  font-size:21px;
+}
+
+.opening h2 {
+  font-family:var(--arabic);
+  color:var(--cream);
+  font-size:35px;
+  font-weight:400;
+  margin-bottom:10px;
+}
+
+.opening p {
+  color:#c5bda9;
+  font-size:12px;
+  letter-spacing:2px;
+  margin-bottom:30px;
+}
+
+.open-btn {
+  padding:14px 35px;
+  background:transparent;
+  border:1px solid var(--gold);
+  color:var(--gold);
+  font-family:'Cairo';
+  font-size:14px;
+  transition:.4s;
+}
+
+.open-btn:hover {
+  background:var(--gold);
+  color:var(--green);
+}
+
+@keyframes float {
+  0%,100% {transform:translateY(0)}
+  50% {transform:translateY(-12px)}
+}
+
+/* GENERAL */
+
+.container {
+  width:min(1100px,90%);
+  margin:auto;
+}
+
+.eyebrow {
+  font-family:var(--serif);
+  font-size:13px;
+  letter-spacing:5px;
+  color:var(--gold);
+  text-transform:uppercase;
+}
+
+.gold-line {
+  height:1px;
+  width:70px;
+  background:var(--gold);
+  margin:25px auto;
+}
+
+/* HERO */
+
+.hero {
+  min-height:100vh;
+  min-height:100svh;
+  position:relative;
+  display:grid;
+  place-items:center;
+  text-align:center;
+  overflow:hidden;
+}
+
+.hero-bg {
+  position:absolute;
+  inset:-8%;
+  background:
+  linear-gradient(180deg,rgba(8,25,23,.2),rgba(8,25,23,.8)),
+  url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=2200&q=90')
+  center/cover;
+  transform:scale(1.1);
+  will-change:transform;
+}
+
+.hero-frame {
+  position:absolute;
+  inset:25px;
+  border:1px solid #d6bd8866;
+  pointer-events:none;
+}
+
+.hero-content {
+  position:relative;
+  z-index:2;
+  padding:40px 15px;
+}
+
+.hero-content>* {
+  opacity:0;
+  transform:translateY(35px);
+  transition:1s ease;
+}
+
+body.started .hero-content>* {
+  opacity:1;
+  transform:translateY(0);
+}
+
+body.started .hero-content>*:nth-child(1){transition-delay:.2s}
+body.started .hero-content>*:nth-child(2){transition-delay:.5s}
+body.started .hero-content>*:nth-child(3){transition-delay:.8s}
+body.started .hero-content>*:nth-child(4){transition-delay:1.1s}
+body.started .hero-content>*:nth-child(5){transition-delay:1.4s}
+
+.hero h1 {
+  font-family:var(--arabic);
+  font-size:clamp(65px,12vw,125px);
+  line-height:1.35;
+  font-weight:400;
+  margin-top:20px;
+}
+
+.hero h1 span {
+  display:block;
+  font-family:var(--serif);
+  color:var(--gold);
+  font-size:60px;
+  line-height:1;
+}
+
+.hero-sub {
+  font-size:15px;
+  line-height:2.5;
+  color:#eee5d8;
+}
+
+.hero-date {
+  font-family:var(--serif);
+  font-size:25px;
+  letter-spacing:6px;
+  color:var(--gold);
+}
+
+.scroll-hint {
+  position:absolute;
+  bottom:35px;
+  left:50%;
+  transform:translateX(-50%);
+  color:var(--gold);
+  font-family:var(--serif);
+  font-size:12px;
+  letter-spacing:3px;
+  z-index:2;
+}
+
+.scroll-hint:after {
+  content:"";
+  display:block;
+  height:35px;
+  width:1px;
+  background:var(--gold);
+  margin:12px auto 0;
+  animation:lineMove 1.5s infinite;
+}
+
+@keyframes lineMove {
+  0% {transform:scaleY(0);transform-origin:top}
+  50% {transform:scaleY(1);transform-origin:top}
+  100% {transform:scaleY(0);transform-origin:bottom}
+}
+
+/* FLOATING PARTICLES */
+
+.particles {
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  overflow:hidden;
+}
+
+.particle {
+  position:absolute;
+  bottom:-20px;
+  width:4px;
+  height:4px;
+  border-radius:50%;
+  background:var(--gold);
+  box-shadow:0 0 12px var(--gold);
+  animation:rise linear infinite;
+  opacity:0;
+}
+
+@keyframes rise {
+  0% {transform:translateY(0);opacity:0}
+  15% {opacity:.7}
+  85% {opacity:.5}
+  100% {transform:translateY(-100vh);opacity:0}
+}
+
+/* INTRO */
+
+.intro {
+  min-height:80vh;
+  display:grid;
+  place-items:center;
+  text-align:center;
+  padding:120px 20px;
+  background:var(--green);
+  position:relative;
+}
+
+.intro h2 {
+  font-family:var(--arabic);
+  font-size:clamp(35px,6vw,65px);
+  font-weight:400;
+  line-height:1.8;
+  margin:25px auto;
+}
+
+.intro p {
+  max-width:600px;
+  margin:auto;
+  color:#c5c3b8;
+  line-height:2.6;
+  font-size:15px;
+}
+
+/* IMAGE SECTION */
+
+.visual {
+  height:80vh;
+  min-height:450px;
+  position:relative;
+  overflow:hidden;
+}
+
+.visual img {
+  width:100%;
+  height:120%;
+  object-fit:cover;
+  position:absolute;
+  top:-10%;
+  filter:brightness(.55);
+  will-change:transform;
+}
+
+.visual-caption {
+  position:absolute;
+  inset:0;
+  display:grid;
+  place-items:center;
+  text-align:center;
+  z-index:2;
+}
+
+.visual-caption h2 {
+  font-family:var(--arabic);
+  font-size:clamp(40px,7vw,75px);
+  font-weight:400;
+  line-height:1.6;
+}
+
+.visual-caption span {
+  color:var(--gold);
+  font-family:var(--serif);
+  font-size:18px;
+  letter-spacing:5px;
+}
+
+/* COUNTDOWN */
+
+.count-section {
+  padding:120px 20px;
+  text-align:center;
+  background:#18342f;
+}
+
+.count-section h2 {
+  font-family:var(--arabic);
+  font-size:43px;
+  font-weight:400;
+  margin:20px 0;
+}
+
+.countdown {
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:15px;
+  direction:rtl;
+  margin-top:50px;
+}
+
+.time {
+  width:115px;
+  border:1px solid #d6bd8866;
+  padding:25px 10px;
+}
+
+.time strong {
+  display:block;
+  font-family:var(--serif);
+  font-size:45px;
+  font-weight:400;
+  color:var(--gold);
+}
+
+.time small {
+  color:#d3c9b9;
+}
+
+/* DETAILS */
+
+.details {
+  background:var(--cream);
+  color:var(--green);
+  padding:120px 20px;
+  text-align:center;
+}
+
+.details h2 {
+  font-family:var(--arabic);
+  font-size:45px;
+  font-weight:400;
+  margin:20px 0;
+}
+
+.details-grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  max-width:800px;
+  margin:60px auto 0;
+  gap:25px;
+}
+
+.detail {
+  padding:50px 20px;
+  border:1px solid #cbb88f;
+  transition:.5s;
+}
+
+.detail:hover {
+  background:#efe5d3;
+  transform:translateY(-10px);
+}
+
+.detail .icon {
+  font-size:30px;
+  color:#ad8b53;
+  margin-bottom:20px;
+}
+
+.detail h3 {
+  font-family:var(--arabic);
+  font-size:30px;
+  font-weight:400;
+  margin-bottom:12px;
+}
+
+.detail p {
+  line-height:2.2;
+  color:#777;
+}
+
+/* LOCATION */
+
+.location {
+  text-align:center;
+  padding:110px 20px;
+}
+
+.location h2 {
+  font-family:var(--arabic);
+  font-size:45px;
+  font-weight:400;
+  margin:20px 0;
+}
+
+.location p {
+  color:#ccc;
+  line-height:2.5;
+}
+
+.map-link {
+  display:inline-block;
+  margin-top:30px;
+  padding:14px 30px;
+  color:var(--gold);
+  border:1px solid var(--gold);
+  text-decoration:none;
+  transition:.4s;
+}
+
+.map-link:hover {
+  background:var(--gold);
+  color:var(--green);
+}
+
+/* WISHES */
+
+.wishes {
+  background:#f6efe3;
+  color:var(--green);
+  padding:120px 20px;
+  text-align:center;
+}
+
+.wishes h2 {
+  font-family:var(--arabic);
+  font-size:45px;
+  font-weight:400;
+  margin:20px 0;
+}
+
+.wishes .intro-text {
+  color:#888;
+  line-height:2.3;
+}
+
+.form {
+  max-width:550px;
+  margin:50px auto 0;
+  text-align:right;
+}
+
+.form label {
+  display:block;
+  font-size:14px;
+  margin:20px 0 8px;
+}
+
+.form input,.form textarea {
+  width:100%;
+  padding:16px;
+  border:1px solid #d6c7ab;
+  background:#fffdf8;
+  font-family:'Cairo';
+  outline:none;
+  font-size:14px;
+}
+
+.form textarea {
+  min-height:140px;
+  resize:vertical;
+}
+
+.form input:focus,.form textarea:focus {
+  border-color:#a88750;
+}
+
+.send {
+  width:100%;
+  margin-top:25px;
+  padding:17px;
+  border:0;
+  background:var(--green);
+  color:var(--gold);
+  font-family:'Cairo';
+  font-size:15px;
+  transition:.4s;
+}
+
+.send:hover {
+  background:#31554a;
+}
+
+/* FOOTER */
+
+footer {
+  padding:80px 20px;
+  text-align:center;
+  background:#0b1c19;
+}
+
+footer h2 {
+  font-family:var(--arabic);
+  font-size:45px;
+  font-weight:400;
+  color:var(--gold);
+}
+
+footer p {
+  font-family:var(--serif);
+  letter-spacing:3px;
+  color:#bdb7a8;
+  margin-top:20px;
+}
+
+/* REVEAL ANIMATIONS */
+
+.reveal {
+  opacity:0;
+  transform:translateY(65px);
+  transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.2,1);
+}
+
+.reveal.left {
+  transform:translateX(-70px);
+}
+
+.reveal.right {
+  transform:translateX(70px);
+}
+
+.reveal.zoom {
+  transform:scale(.88);
+}
+
+.reveal.show {
+  opacity:1;
+  transform:translate(0) scale(1);
+}
+
+.delay1 {transition-delay:.15s}
+.delay2 {transition-delay:.3s}
+.delay3 {transition-delay:.45s}
+
+/* SIDE NAVIGATION */
+
+.side-nav {
+  position:fixed;
+  left:20px;
+  top:50%;
+  transform:translateY(-50%);
+  z-index:100;
+  display:flex;
+  flex-direction:column;
+  gap:16px;
+}
+
+.side-nav a {
+  width:7px;
+  height:7px;
+  border:1px solid var(--gold);
+  border-radius:50%;
+  transition:.3s;
+}
+
+.side-nav a.active {
+  background:var(--gold);
+  transform:scale(1.7);
+}
+
+@media(max-width:600px) {
+  .hero-frame {inset:12px}
+  .hero h1 {font-size:65px}
+  .hero h1 span {font-size:45px}
+  .details-grid {grid-template-columns:1fr}
+  .time {width:75px;padding:17px 5px}
+  .time strong {font-size:32px}
+  .side-nav {left:9px;gap:13px}
+  .visual {height:65vh}
+  .intro {min-height:70vh}
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    animation-duration:.01ms !important;
+    animation-iteration-count:1 !important;
+    scroll-behavior:auto !important;
+    transition-duration:.01ms !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="progress"><span id="progressBar"></span></div>
+<div class="cursor" id="cursor"></div>
+
+<!-- OPENING SCREEN -->
+
+<div class="opening" id="opening">
+  <div class="open-content">
+    <div class="open-top">A SPECIAL INVITATION</div>
+
+    <div class="envelope">
+      <div class="seal">S</div>
+    </div>
+
+    <h2>إلى من نحب...</h2>
+    <p>لديك دعوة لحضور ليلة استثنائية</p>
+
+    <button class="open-btn" id="openBtn">
+      افتح دعوتك ♡
+    </button>
+  </div>
+</div>
+
+<!-- HERO -->
+
+<header class="hero" id="home">
+
+  <div class="hero-bg" id="heroBg"></div>
+
+  <div class="particles" id="particles"></div>
+
+  <div class="hero-frame"></div>
+
+  <div class="hero-content">
+    <div class="eyebrow">THE WEDDING CELEBRATION</div>
+
+    <h1>
+      شيرين
+      <span>&</span>
+      حسام
+    </h1>
+
+    <div class="gold-line"></div>
+
+    <p class="hero-sub">
+      حكاية حب... وموعد مع السعادة<br>
+      ننتظركم لنشارككم أجمل لحظات العمر
+    </p>
+
+    <div class="gold-line"></div>
+
+    <div class="hero-date">12 — 12 — 2026</div>
+  </div>
+
+  <div class="scroll-hint">SCROLL TO DISCOVER</div>
+</header>
+
+<!-- INTRO -->
+
+<section class="intro">
+  <div class="container">
+    <div class="eyebrow reveal">OUR STORY</div>
+
+    <h2 class="reveal delay1">
+      بعض اللحظات<br>
+      تستحق أن تبقى إلى الأبد
+    </h2>
+
+    <div class="gold-line reveal delay2"></div>
+
+    <p class="reveal delay3">
+      في ليلة يضيئها الحب، وتزينها ضحكات الأحباب،
+      ندعوكم لمشاركتنا بداية فصل جديد من الحكاية.
+      وجودكم بيننا هو أجمل هدية وأغلى ذكرى.
+    </p>
+  </div>
+</section>
+
+<!-- CINEMATIC IMAGE -->
+
+<section class="visual">
+  <img id="seaImage"
+  src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=2000&q=90"
+  alt="البحر">
+
+  <div class="visual-caption">
+    <div class="reveal zoom">
+      <span>LOVE • SEA • FOREVER</span>
+      <h2>على أنغام البحر<br>نلتقي</h2>
+    </div>
+  </div>
+</section>
+
+<!-- COUNTDOWN -->
+
+<section class="count-section" id="countdown">
+  <div class="eyebrow reveal">SAVE OUR DATE</div>
+
+  <h2 class="reveal">العد التنازلي لليلة العمر</h2>
+
+  <div class="gold-line reveal"></div>
+
+  <div class="countdown reveal">
+    <div class="time">
+      <strong id="days">00</strong>
+      <small>يوم</small>
+    </div>
+
+    <div class="time">
+      <strong id="hours">00</strong>
+      <small>ساعة</small>
+    </div>
+
+    <div class="time">
+      <strong id="minutes">00</strong>
+      <small>دقيقة</small>
+    </div>
+
+    <div class="time">
+      <strong id="seconds">00</strong>
+      <small>ثانية</small>
+    </div>
+  </div>
+</section>
+
+<!-- DETAILS -->
+
+<section class="details" id="details">
+
+  <div class="eyebrow reveal">THE DETAILS</div>
+
+  <h2 class="reveal">تفاصيل ليلة استثنائية</h2>
+
+  <div class="gold-line reveal"></div>
+
+  <div class="details-grid">
+
+    <div class="detail reveal right">
+      <div class="icon">♡</div>
+      <h3>موعد الزفاف</h3>
+      <p>
+        السبت<br>
+        12 ديسمبر 2026
+      </p>
+    </div>
+
+    <div class="detail reveal left">
+      <div class="icon">⌖</div>
+      <h3>مكان الاحتفال</h3>
+      <p>
+        الساحل<br>
+        شاطئ بحر الإسكندرية
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<!-- LOCATION -->
+
+<section class="location" id="location">
+  <div class="eyebrow reveal">THE DESTINATION</div>
+
+  <h2 class="reveal">حيث يلتقي الحب بالبحر</h2>
+
+  <div class="gold-line reveal"></div>
+
+  <p class="reveal">
+    الإسكندرية، مصر<br>
+    ننتظركم لقضاء ليلة مليئة بالفرح والذكريات الجميلة.
+  </p>
+
+  <a class="map-link reveal"
+  href="https://www.google.com/maps/search/?api=1&query=Alexandria+Beach+Egypt"
+  target="_blank" rel="noopener">
+    اكتشف الموقع على الخريطة ↗
+  </a>
+</section>
+
+<!-- WISHES -->
+
+<section class="wishes" id="wishes">
+
+  <div class="eyebrow reveal">A MESSAGE FROM YOU</div>
+
+  <h2 class="reveal">كلماتكم تصنع فرحتنا</h2>
+
+  <div class="gold-line reveal"></div>
+
+  <p class="intro-text reveal">
+    اتركوا لنا رسالة جميلة نحتفظ بها<br>
+    لتبقى ذكرى من هذه الليلة المميزة.
+  </p>
+
+  <form class="form reveal" id="wishForm">
+
+    <label for="guestName">اسم الضيف</label>
+
+    <input id="guestName"
+    type="text"
+    placeholder="اسمك الكريم"
+    required>
+
+    <label for="wishMessage">رسالتك للعروسين</label>
+
+    <textarea id="wishMessage"
+    placeholder="اكتب أجمل كلمات التهنئة..."
+    required></textarea>
+
+    <button type="submit" class="send">
+      أرسل تهنئتك عبر واتساب ♡
+    </button>
+
+  </form>
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+  <div class="eyebrow">FOREVER STARTS HERE</div>
+
+  <h2>شيرين & حسام</h2>
+
+  <div class="gold-line"></div>
+
+  <p>12 . 12 . 2026</p>
+
+  <p style="font-family:Cairo;letter-spacing:0;font-size:12px">
+    بكل الحب... ننتظركم
+  </p>
+</footer>
+
+<!-- SIDE NAVIGATION -->
+
+<nav class="side-nav">
+  <a href="#home" class="active" aria-label="الرئيسية"></a>
+  <a href="#countdown" aria-label="العد التنازلي"></a>
+  <a href="#details" aria-label="التفاصيل"></a>
+  <a href="#location" aria-label="الموقع"></a>
+  <a href="#wishes" aria-label="التهنئة"></a>
+</nav>
+
+<script>
+
+// OPENING ANIMATION
+
+const opening = document.getElementById("opening");
+
+document.getElementById("openBtn").addEventListener("click", () => {
+
+  opening.classList.add("hide");
+
+  document.body.classList.add("started");
+
+  setTimeout(() => {
+    opening.style.display = "none";
+  }, 1100);
+
+  window.scrollTo({top:0,behavior:"smooth"});
+
+});
+
+// PARTICLES
+
+const particles = document.getElementById("particles");
+
+for(let i=0;i<35;i++){
+
+  const particle = document.createElement("span");
+
+  particle.className = "particle";
+
+  particle.style.left = Math.random()*100+"%";
+
+  particle.style.animationDuration =
+    (5+Math.random()*9)+"s";
+
+  particle.style.animationDelay =
+    (Math.random()*8)+"s";
+
+  particle.style.width =
+    (2+Math.random()*3)+"px";
+
+  particle.style.height = particle.style.width;
+
+  particles.appendChild(particle);
+
+}
+
+// SCROLL REVEAL
+
+const observer = new IntersectionObserver((entries)=>{
+
+  entries.forEach(entry=>{
+
+    if(entry.isIntersecting){
+
+      entry.target.classList.add("show");
+
+      observer.unobserve(entry.target);
+
+    }
+
+  });
+
+},{
+  threshold:0.15
+});
+
+document.querySelectorAll(".reveal").forEach(el=>{
+  observer.observe(el);
+});
+
+// SCROLL EFFECTS
+
+let ticking = false;
+
+function scrollEffects(){
+
+  const scrollY = window.scrollY;
+
+  const maxScroll =
+    document.documentElement.scrollHeight-window.innerHeight;
+
+  document.getElementById("progressBar").style.width =
+    (maxScroll>0 ? scrollY/maxScroll*100 : 0)+"%";
+
+  // Hero parallax
+  document.getElementById("heroBg").style.transform =
+    `scale(1.1) translateY(${scrollY*.22}px)`;
+
+  // Image parallax
+  const image = document.getElementById("seaImage");
+
+  const rect = image.parentElement.getBoundingClientRect();
+
+  image.style.transform =
+    `translateY(${(rect.top-window.innerHeight/2)*-.10}px)`;
+
+  // Active side navigation
+  const sections = ["home","countdown","details","location","wishes"];
+
+  let active = "home";
+
+  sections.forEach(id=>{
+    const el = document.getElementById(id);
+
+    if(el && el.getBoundingClientRect().top < window.innerHeight*.5){
+      active=id;
+    }
+  });
+
+  document.querySelectorAll(".side-nav a").forEach((link,index)=>{
+    link.classList.toggle("active",sections[index]===active);
+  });
+
+  ticking=false;
+}
+
+window.addEventListener("scroll",()=>{
+
+  if(!ticking){
+    requestAnimationFrame(scrollEffects);
+    ticking=true;
+  }
+
+},{passive:true});
+
+scrollEffects();
+
+// COUNTDOWN
+
+const weddingDate =
+  new Date("2026-12-12T00:00:00+02:00").getTime();
+
+function updateCountdown(){
+
+  const now=Date.now();
+
+  const distance=weddingDate-now;
+
+  const ids=["days","hours","minutes","seconds"];
+
+  if(distance<=0){
+
+    ids.forEach(id=>{
+      document.getElementById(id).textContent="00";
+    });
+
+    return;
+  }
+
+  const values=[
+    Math.floor(distance/86400000),
+    Math.floor(distance%86400000/3600000),
+    Math.floor(distance%3600000/60000),
+    Math.floor(distance%60000/1000)
+  ];
+
+  ids.forEach((id,i)=>{
+    const el=document.getElementById(id);
+    const value=String(values[i]).padStart(2,"0");
+
+    if(el.textContent!==value){
+      el.textContent=value;
+      el.animate(
+        [
+          {opacity:0,transform:"translateY(-8px)"},
+          {opacity:1,transform:"translateY(0)"}
+        ],
+        {duration:350,easing:"ease-out"}
+      );
+    }
+  });
+}
+
+updateCountdown();
+setInterval(updateCountdown,1000);
+
+// MAGNETIC BUTTON
+
+if(window.matchMedia("(pointer:fine)").matches){
+
+  document.querySelectorAll(".open-btn,.send,.map-link").forEach(btn=>{
+
+    btn.addEventListener("mousemove",e=>{
+
+      const rect=btn.getBoundingClientRect();
+
+      const x=e.clientX-rect.left-rect.width/2;
+      const y=e.clientY-rect.top-rect.height/2;
+
+      btn.style.transform=`translate(${x*.08}px,${y*.08}px)`;
+
+    });
+
+    btn.addEventListener("mouseleave",()=>{
+      btn.style.transform="translate(0,0)";
+    });
+
+  });
+
+  const cursor=document.getElementById("cursor");
+
+  window.addEventListener("mousemove",e=>{
+    cursor.style.left=e.clientX+"px";
+    cursor.style.top=e.clientY+"px";
+  });
+
+}
+
+// WHATSAPP
+
+const WHATSAPP_NUMBER="201XXXXXXXXX";
+
+document.getElementById("wishForm").addEventListener("submit",e=>{
+
+  e.preventDefault();
+
+  const name=document.getElementById("guestName").value.trim();
+
+  const message=document.getElementById("wishMessage").value.trim();
+
+  if(!name || !message) return;
+
+  if(!/^20\d{10}$/.test(WHATSAPP_NUMBER)){
+    alert("يرجى إدخال رقم واتساب المنظم الصحيح في الكود.");
+    return;
+  }
+
+  const text=
+  `💌 تهنئة زفاف شيرين وحسام\n\n`+
+  `اسم الضيف: ${name}\n\n`+
+  `التهنئة: ${message}\n\n`+
+  `12 ديسمبر 2026 ❤️`;
+
+  const url=
+  `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+
+  window.open(url,"_blank");
+
+});
+
+</script>
+
+</body>
+</html>
